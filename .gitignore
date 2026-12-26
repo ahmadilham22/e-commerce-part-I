@@ -2,3 +2,6 @@ node_modules
 .env
 .env.test
 frontend/
+.env.dev
+AGENTS.md
+prisma/seeders/clean-data.sql
