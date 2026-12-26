@@ -49,7 +49,7 @@ model Product {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   images Image[]
-  orderItems OrderItem[]  
+  orderItems OrderItem[]
   cartItems CartItem[]
 
   user User @relation(fields: [user_id], references: [id])
@@ -76,6 +76,10 @@ model Order {
   user_id Int
   total_amount Decimal @db.Decimal()
   status String @db.VarChar(100)
+  checkout_key String? @db.VarChar(100) @unique
+  snap_token String? @db.Text()
+  snap_redirect_url String? @db.Text()
+  checkout_state CheckoutState?
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
   orderItems OrderItem[]
@@ -124,4 +128,11 @@ model OrderItem {
   product Product @relation(fields: [product_id], references: [id])
 
   @@map("order_items")
+}
+
+enum CheckoutState {
+  CREATING
+  READY
+  REJECTED
+  UNKNOWN
 }
